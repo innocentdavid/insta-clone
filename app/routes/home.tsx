@@ -11,8 +11,8 @@ import PostCard from "~/components/PostCard";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Insta Clone" },
+    { name: "description", content: "Instagram clone" },
   ];
 }
 
