@@ -76,11 +76,11 @@ export default function Layout() {
               to="/complete-profile"
               className="cursor-pointer flex items-center gap-3"
             >
-              <div className="w-10 h-10 grid place-items-center rounded-full bg-[#262626]">
+              <div className="size-10 grid place-items-center rounded-full bg-[#262626]">
                 <img
                   src={user.user_metadata.image}
                   alt={user.user_metadata.fullName}
-                  className="size-full rounded-full"
+                  className="size-full max-h-10 rounded-full"
                 />
                 {/* <FaUser size={16} /> */}
               </div>{" "}
