@@ -9,17 +9,6 @@ import {
 import { useNavigate } from "react-router";
 import supabase from "~/lib/supabase";
 
-type UserMetadata = {
-  email: string;
-  email_verified: boolean;
-  phone_verified: boolean;
-  sub: string;
-  username: string;
-  fullName: string;
-  image: string;
-  updated_at: Date;
-};
-
 type IAuthContext = {
   user: AuthUser | null;
   setUser: React.Dispatch<React.SetStateAction<AuthUser | null>>;
@@ -65,8 +54,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      console.log("_event", _event);
-      console.log("session", session);
+      // console.log("_event", _event);
+      // console.log("session", session);
       setSession(session);
       if (!session) {
         console.log("Unauthenticated");

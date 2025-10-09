@@ -12,18 +12,20 @@ const AVATARS = [
 ];
 
 export default function CompleteProfile() {
+  const { user, setUser } = useAuth();
   const [formData, setFormData] = useState({
-    username: "",
-    fullName: "",
-    image: "",
+    username: user?.user_metadata.username || "",
+    fullName: user?.user_metadata.fullName || "",
+    image: user?.user_metadata.image || "",
     imageFile: null as File | null,
   });
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [selectedAvatar, setSelectedAvatar] = useState<number | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(
+    user?.user_metadata.image || null
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { user, setUser } = useAuth();
   const navigate = useNavigate();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -168,6 +170,22 @@ export default function CompleteProfile() {
         },
       });
 
+      const { error: updateUserError } = await supabase
+        .from("ic_users")
+        .upsert(
+          {
+            email: user?.email,
+            username: formData.username,
+            fullName: formData.fullName,
+            image: imageUrl,
+            auth_user_id: user?.id,
+          },
+          {
+            onConflict: "auth_user_id",
+          }
+        )
+        .eq("id", user?.id);
+
       if (error) {
         throw error;
       }
@@ -226,10 +244,14 @@ export default function CompleteProfile() {
           {/* Title */}
           <div className="text-center mb-6">
             <h1 className="text-white text-xl font-semibold mb-2">
-              Complete Your Profile
+              {user?.user_metadata.username
+                ? "Update Your Profile"
+                : "Complete Your Profile"}
             </h1>
             <p className="text-gray-400 text-sm">
-              Add your details to get started
+              {user?.user_metadata.username
+                ? "Update your profile to continue"
+                : "Add your details to get started"}
             </p>
           </div>
 

@@ -10,5 +10,8 @@ export default [
   route("/signup", "routes/signup.tsx"),
   route("/complete-profile", "routes/complete-profile.tsx"),
   // Protected Routes
-  layout("routes/layout.tsx", [index("routes/home.tsx")]),
+  layout("routes/layout.tsx", [
+    index("routes/home.tsx"),
+    route("/profile", "routes/profile.tsx"),
+  ]),
 ] satisfies RouteConfig;
